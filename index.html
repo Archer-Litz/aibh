@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESTEL: Guia de Imigração v15.2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- ESTÉTICA ANALÍTICA / DOSSIÊ --- */
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@300;600;900&display=swap');
+
+        :root {
+            --bg-color: #080808;
+            --text-color: #d1d5db;
+            --accent: #dc2626; /* Vermelho sangue */
+            --paper: #111;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 0%, #1a0505 0%, #000000 80%);
+        }
+
+        /* TELA INICIAL */
+        #intro-layer {
+            position: fixed; inset: 0; z-index: 100;
+            background: #000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 2rem;
+        }
+
+        .typewriter {
+            font-family: 'Courier Prime', monospace;
+            font-size: 1rem;
+            color: #fff;
+            max-width: 650px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            border-right: 2px solid var(--accent);
+            animation: blink 0.8s infinite;
+            text-align: left;
+        }
+        @keyframes blink { 50% { border-color: transparent; } }
+
+        .fade-in { animation: fadeIn 2s forwards; opacity: 0; }
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        /* INTERFACE PRINCIPAL */
+        #main-interface { display: none; opacity: 0; transition: opacity 1.5s ease; }
+
+        /* ABAS */
+        .nav-link {
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            padding: 0.5rem 1rem;
+            border-bottom: 1px solid #333;
+            color: #666;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .nav-link:hover { color: #fff; border-bottom-color: #fff; }
+        .nav-link.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: bold; }
+
+        .tab-content { display: none; animation: slideUp 0.5s ease-out; }
+        .tab-content.active { display: block; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ESTILO DE GUIA (PERGUNTAS) */
+        .guide-step {
+            border-left: 2px solid #333;
+            padding-left: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .guide-step::before {
+            content: ''; position: absolute; left: -5px; top: 0;
+            width: 8px; height: 8px; background: #333; border-radius: 50%;
+        }
+        .guide-step.highlight { border-color: var(--accent); }
+        .guide-step.highlight::before { background: var(--accent); }
+
+    </style>
+</head>
+<body class="pb-20">
+
+    <audio id="bg-music" loop>
+        <source src="https://archive.org/download/dark-ambient-drone-horror-soundscape/dark-ambient-drone-horror-soundscape.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="intro-layer">
+        <div id="intro-text" class="typewriter hidden"></div>
+        
+        <div id="controls" class="mt-12 text-center hidden fade-in">
+            <button onclick="enterSystem()" class="px-8 py-3 border border-zinc-800 text-zinc-500 hover:text-white hover:border-red-600 transition-all uppercase tracking-[0.2em] text-xs font-bold">
+                Acessar Guia
+            </button>
+        </div>
+
+        <button id="start-trigger" onclick="playIntro()" class="px-6 py-2 bg-white text-black hover:bg-zinc-300 transition-all uppercase text-[10px] tracking-widest font-bold">
+            INICIAR LEITURA
+        </button>
+    </div>
+
+    <div id="main-interface" class="max-w-4xl mx-auto px-6 py-12">
+        
+        <header class="mb-12 border-b border-zinc-800 pb-6 flex justify-between items-end">
+            <div>
+                <h1 class="text-4xl font-black text-white tracking-tighter uppercase mb-1">Estel <span class="text-red-700">RPG</span></h1>
+                <p class="text-xs font-mono text-zinc-500 uppercase">Guia de Imigração & Sobrevivência</p>
+            </div>
+            <div class="text-right">
+                <p class="text-[9px] font-mono text-zinc-600">SISTEMA: ATIVO</p>
+                <p class="text-[9px] font-mono text-zinc-600">VERSÃO: 15.2</p>
+            </div>
+        </header>
+
+        <nav class="flex flex-wrap gap-4 mb-12">
+            <button onclick="showTab('world')" id="btn-world" class="nav-link active">01. O Mundo</button>
+            <button onclick="showTab('creation')" id="btn-creation" class="nav-link">02. Brainstorm (Ideias)</button>
+            <button onclick="showTab('system')" id="btn-system" class="nav-link">03. Regras</button>
+            <button onclick="showTab('architect')" id="btn-architect" class="nav-link text-red-500">04. O Mestre</button>
+        </nav>
+
+        <div id="world" class="tab-content active space-y-8 text-zinc-300 text-sm leading-relaxed text-justify">
+            <p class="first-letter:text-3xl first-letter:font-bold first-letter:text-white first-letter:float-left first-letter:mr-2">
+                O mundo lá fora continua girando. As contas chegam, os trens partem, as pessoas riem. Mas para você, tudo parou.
+            </p>
+            <p>
+                Seja por um acidente, uma doença ou violência, seu corpo físico atingiu o limite. Você está em uma cama de hospital, ligado a máquinas. Mas sua consciência... ela foi transferida.
+            </p>
+            <div class="bg-zinc-900/50 p-6 border-l-2 border-red-700 my-6">
+                <h3 class="text-white font-bold uppercase text-xs mb-2 tracking-widest">Bem-vindo ao Estel</h3>
+                <p class="text-xs text-zinc-400">
+                    Uma dimensão espelhada. Uma cópia de Tóquio, mas vazia, silenciosa e mortal. Aqui, a moeda não é dinheiro, é tempo. Seu "Visto" é a única coisa que impede seu cérebro de desligar no mundo real.
+                </p>
+            </div>
+            <p>
+                Não há explicações divinas. Não há anjos. Apenas jogos sádicos ao anoitecer, projetados para testar o quanto você quer continuar vivo.
+            </p>
+        </div>
+
+        <div id="creation" class="tab-content space-y-10">
+            <div class="bg-zinc-900/30 p-6 mb-8 text-center border border-zinc-800 rounded-lg">
+                <h2 class="text-xl font-bold text-white mb-2"><i class="fa-solid fa-lightbulb text-yellow-600 mr-2"></i>Guia de Inspiração</h2>
+                <p class="text-xs text-zinc-400">
+                    Isso aqui <b>não é uma regra</b> e nem uma ficha obrigatória. São só algumas perguntas pra ajudar vocês a terem ideias legais pro personagem. Sintam-se livres pra viajar na maionese.
+                </p>
+            </div>
+
+            <div class="guide-step highlight">
+                <h3 class="text-lg font-bold text-white mb-2">1. O Último Dia</h3>
+                <p class="text-sm text-zinc-400 mb-4">
+                    O que você estava fazendo antes da tela apagar? Estava indo comprar pão? Estava fugindo da polícia? Estava terminando um namoro? Pensem em algo mundano que foi interrompido.
+                </p>
+                <div class="bg-black p-4 text-xs text-zinc-500 italic border border-zinc-800 rounded">
+                    Exemplo: "Eu estava atrasado pro ENEM e atravessei a rua sem olhar..."
+                </div>
+            </div>
+
+            <div class="guide-step">
+                <h3 class="text-lg font-bold text-white mb-2">2. A Habilidade "Inútil"</h3>
+                <p class="text-sm text-zinc-400 mb-4">
+                    Em RPG de fantasia a gente tem "Espada" e "Magia". Aqui, o que você sabe fazer na vida real? Você manja de consertar celular? Sabe fazer parkour? É bom em mentir pro chefe? Usem coisas reais.
+                </p>
+                <div class="bg-black p-4 text-xs text-zinc-500 italic border border-zinc-800 rounded">
+                    Exemplo: "Eu não sei lutar, mas sou ótimo em decorar mapas porque trabalhava de motoboy."
+                </div>
+            </div>
+
+            <div class="guide-step">
+                <h3 class="text-lg font-bold text-white mb-2">3. O Arrependimento</h3>
+                <p class="text-sm text-zinc-400 mb-4">
+                    Pra deixar o personagem interessante, ele tem que ter algo pendente. O que faz ele querer voltar pro mundo real desesperadamente?
+                </p>
+                <div class="bg-black p-4 text-xs text-zinc-500 italic border border-zinc-800 rounded">
+                    Exemplo: "Eu deixei meu cachorro sozinho em casa. Ninguém tem a chave. Eu PRECISO voltar."
+                </div>
+            </div>
+        </div>
+
+        <div id="system" class="tab-content space-y-8">
+            <h2 class="text-2xl font-bold text-white">Mecânicas de Sobrevivência</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-zinc-900 p-5 border border-zinc-800 rounded">
+                    <h4 class="text-blue-500 font-mono text-xs font-bold mb-2">01 // ROLAGEM (d100)</h4>
+                    <p class="text-sm text-zinc-400">
+                        O sistema é <b>Roll-Under</b>. Se sua perícia é 40, você precisa tirar 40 ou menos. A dificuldade não aumenta o número alvo, ela tira dados de você. É sobre perder capacidade sob pressão.
+                    </p>
+                </div>
+                <div class="bg-zinc-900 p-5 border border-zinc-800 rounded">
+                    <h4 class="text-red-500 font-mono text-xs font-bold mb-2">02 // STRESS</h4>
+                    <p class="text-sm text-zinc-400">
+                        Sanidade é um recurso. Cada horror testemunhado enche a barra. Se estourar, você entra em colapso. A única cura é a humanidade: conversar, lembrar do passado, criar laços.
+                    </p>
+                </div>
+                <div class="bg-zinc-900 p-5 border border-zinc-800 col-span-full rounded">
+                    <h4 class="text-green-500 font-mono text-xs font-bold mb-2">03 // OS NAIPES</h4>
+                    <ul class="text-xs text-zinc-400 space-y-2 list-disc pl-4">
+                        <li><b>Espadas:</b> Físico. Força, resistência, combate.</li>
+                        <li><b>Ouros:</b> Intelecto. Lógica, matemática, estratégia.</li>
+                        <li><b>Paus:</b> Social. Trabalho em equipe, equilíbrio.</li>
+                        <li><b>Copas:</b> Psicológico. Traição, confiança, sacrifício.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="architect" class="tab-content">
+            <div class="flex flex-col md:flex-row gap-8 items-start bg-zinc-900/30 p-8 border border-zinc-800 rounded-xl shadow-lg">
+                <div class="w-full md:w-1/3 text-center">
+                    
+                    <div class="w-32 h-32 bg-black rounded-full border-2 border-red-800 mx-auto mb-4 flex items-center justify-center overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1629654297299-c8506221ca97?q=80&w=1000&auto=format&fit=crop" alt="Código de Programação" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    
+                    <h2 class="text-xl font-black text-white uppercase tracking-widest">Daniel Ruas</h2>
+                    <p class="text-[10px] font-mono text-red-500 mt-2">MESTRE & DEV</p>
+                </div>
+                <div class="w-full md:w-2/3 space-y-4 text-sm text-zinc-300 text-justify">
+                    <p class="font-bold text-white text-lg">
+                        Salve! ✌️
+                    </p>
+                    <p>
+                        Eu sou o Daniel, tenho 17 anos e gastei umas boas horas codando esse site pra gente jogar. Basicamente, eu sou o cara que vai narrar a desgraça (mas com carinho, juro).
+                    </p>
+                    <p>
+                        Criei esse sistema próprio porque acho chato ficar consultando livro de regra o tempo todo. Aqui o foco é na história e na tensão. Como eu curto muito programação e essas paradas de tecnologia, tentei trazer essa vibe "hacker/glitch" pro jogo.
+                    </p>
+                    <p>
+                        A ideia é misturar aquele terror psicológico de <i>Alice in Borderland</i> com umas pirações minhas. Se preparem pra resolver enigmas, correr de coisas estranhas e, principalmente, tomar decisões difíceis. Bora jogar!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- TEXTO INTRODUTÓRIO ---
+        const introContent = `Você não morreu. Ainda.
+O monitor cardíaco está em uma linha tênue, mas seu cérebro continua disparando sinais.
+O mundo que você conhecia... o trabalho, a faculdade, o café da manhã... tudo ficou para trás no momento do impacto.
+Aqui, a lógica é diferente.
+Bem-vindo à Fronteira. Onde a vida é alugada e o pagamento é diário.`;
+
+        // --- SISTEMA DE ÁUDIO E INTRO ---
+        function playIntro() {
+            const audio = document.getElementById('bg-music');
+            audio.volume = 0.5;
+            audio.play().catch(e => console.log("Erro de áudio:", e));
+
+            document.getElementById('start-trigger').style.display = 'none';
+            
+            const textDiv = document.getElementById('intro-text');
+            textDiv.classList.remove('hidden');
+
+            let i = 0;
+            function typeWriter() {
+                if (i < introContent.length) {
+                    textDiv.textContent += introContent.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 40); // Velocidade
+                } else {
+                    document.getElementById('controls').classList.remove('hidden');
+                    document.getElementById('controls').classList.add('fade-in');
+                }
+            }
+            typeWriter();
+        }
+
+        // --- ENTRAR NO SISTEMA ---
+        function enterSystem() {
+            const introLayer = document.getElementById('intro-layer');
+            const mainInterface = document.getElementById('main-interface');
+
+            introLayer.style.transition = "opacity 1.5s";
+            introLayer.style.opacity = 0;
+
+            setTimeout(() => {
+                introLayer.style.display = 'none';
+                mainInterface.style.display = 'block';
+                setTimeout(() => { mainInterface.style.opacity = 1; }, 100);
+            }, 1500);
+        }
+
+        // --- NAVEGAÇÃO DE ABAS ---
+        function showTab(id) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(id).classList.add('active');
+            document.getElementById('btn-' + id).classList.add('active');
+        }
+    </script>
+</body>
+</html>
